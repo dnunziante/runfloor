@@ -75,6 +75,7 @@ function safeReferrer() {
 function initializeGoogleTag(measurementId: string, path: string) {
   if (window.__runFloorGaReady === measurementId) return;
   window.dataLayer = window.dataLayer || [];
+  // eslint-disable-next-line prefer-rest-params -- Google gtag queues the arguments object.
   window.gtag = window.gtag || function gtag() { window.dataLayer?.push(arguments as unknown as unknown[]); };
   window.gtag("consent", "default", {
     analytics_storage: "denied",
