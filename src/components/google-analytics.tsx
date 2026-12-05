@@ -75,7 +75,7 @@ function safeReferrer() {
 function initializeGoogleTag(measurementId: string, path: string) {
   if (window.__runFloorGaReady === measurementId) return;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag(...args: unknown[]) { window.dataLayer?.push(arguments as unknown as unknown[]); };
+  window.gtag = window.gtag || function gtag() { window.dataLayer?.push(arguments as unknown as unknown[]); };
   window.gtag("consent", "default", {
     analytics_storage: "denied",
     ad_storage: "denied",
