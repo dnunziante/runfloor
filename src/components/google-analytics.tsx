@@ -75,7 +75,7 @@ function safeReferrer() {
 function initializeGoogleTag(measurementId: string, path: string) {
   if (window.__runFloorGaReady === measurementId) return;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag(...args: unknown[]) { window.dataLayer?.push(args); };
+  window.gtag = window.gtag || function gtag(...args: unknown[]) { window.dataLayer?.push(arguments as unknown as unknown[]); };
   window.gtag("consent", "default", {
     analytics_storage: "denied",
     ad_storage: "denied",
@@ -83,7 +83,7 @@ function initializeGoogleTag(measurementId: string, path: string) {
     ad_personalization: "denied",
   });
   window.gtag("js", new Date());
-  window.gtag("config", measurementId, { send_page_view: false, page_path: path, page_location: `${window.location.origin}${path}`, page_referrer: safeReferrer(), anonymize_ip: true, linker: { domains: ["runfloorai.com", "www.runfloorai.com", "runfloormarketing.com", "www.runfloormarketing.com", "runfloorsales.com", "www.runfloorsales.com"] } });
+  window.gtag("config", measurementId, { page_path: path, page_location: `${window.location.origin}${path}`, page_referrer: safeReferrer(), anonymize_ip: true, linker: { domains: ["runfloorai.com", "www.runfloorai.com", "runfloormarketing.com", "www.runfloormarketing.com", "runfloorsales.com", "www.runfloorsales.com"] } });
   window.gtag("consent", "update", { analytics_storage: "granted" });
   window.__runFloorGaReady = measurementId;
 
@@ -185,9 +185,12 @@ export function GoogleAnalytics() {
     const path = safePath(pathname);
     initializeGoogleTag(measurementId, path);
     if (lastPath.current !== path) {
+      const isInitialPage = lastPath.current === "";
       lastPath.current = path;
-      const location = `${window.location.origin}${path}`;
-      sendEvent("page_view", measurementId, { page_path: path, page_location: location });
+      if (!isInitialPage) {
+        const location = `${window.location.origin}${path}`;
+        sendEvent("page_view", measurementId, { page_path: path, page_location: location });
+      }
       if (path.startsWith("/pricing")) sendEvent("pricing_view", measurementId);
       const industrySegment = path.toLowerCase().split("/").map((part) => industryAliases[part]).find(Boolean);
       if (industrySegment) sendEvent("industry_landing_view", measurementId, { industry: industrySegment });
