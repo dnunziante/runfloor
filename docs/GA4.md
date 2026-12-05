@@ -4,7 +4,7 @@ RunFloor Sales sends web analytics only on the production hosts `runfloorsales.c
 
 ## Production configuration
 
-Set `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-8GDCD9C0CQ` for the Vercel `runfloor` project's Production environment, then redeploy. The component rejects other hostnames and measurement IDs, so Vercel previews and local development are excluded.
+Set `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-7MQTTT78S7` for the Vercel `runfloor` project's Production environment, then redeploy. The component rejects other hostnames and measurement IDs, so Vercel previews and local development are excluded.
 
 ## Consent and privacy
 
@@ -16,4 +16,4 @@ The shared GA4 component records page views, pricing views, industry landing vie
 
 ## Verification
 
-Use a fresh browser session, opt in to analytics, then check Google Tag Assistant or browser Network for the request to `google-analytics.com/g/collect` and confirm `tid=G-8GDCD9C0CQ`. Declining consent, enabling GPC/DNT, or visiting a preview host should produce no GA request. Check that only one GA4 configuration and one manual page view are emitted per navigation.
+Use a fresh browser session, opt in to analytics, then check Google Tag Assistant or browser Network for the request to `google-analytics.com/g/collect` and confirm `tid=G-7MQTTT78S7`. Declining consent, enabling GPC/DNT, or visiting a preview host should produce no GA request. Check that only one GA4 configuration and one manual page view are emitted per navigation.
