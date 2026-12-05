@@ -34,7 +34,7 @@ declare global {
 export function googleAnalyticsMeasurementIdForHostname(hostname: string) {
   const host = hostname.toLowerCase();
   const productionHost = host === "runfloorsales.com" || host === "www.runfloorsales.com";
-  return productionHost && SALES_MEASUREMENT_ID === "G-8GDCD9C0CQ" ? SALES_MEASUREMENT_ID : null;
+  return productionHost && SALES_MEASUREMENT_ID === "G-7MQTTT78S7" ? SALES_MEASUREMENT_ID : null;
 }
 
 function privacySignalIsSet() {
